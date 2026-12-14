@@ -1,11 +1,12 @@
 /* =========================================================
    ASTRO YURGA — Multilingual Engine (7 Languages),
-   Service Order Modal & Email Delivery (FormSubmit + Fallback)
+   Service Order Modal & Email Delivery (Web3Forms + Fallback)
    Default: English (en) | Switchable: es, pt, fr, de, uk, ru
    ========================================================= */
 
 const CONTACT_EMAIL = "tubewind.yurga@gmail.com";
-const FORMSUBMIT_ENDPOINT = `[https://formsubmit.co/ajax/$](https://formsubmit.co/ajax/$){CONTACT_EMAIL}`;
+const WEB3FORMS_KEY = "c34a35fc-f92e-4e5c-bb02-c97da1b8c909";
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 const TRANSLATIONS = {
   en: {
@@ -1066,12 +1067,12 @@ function buildFallbackMailto(serviceLabel, name, method, contact, birth, message
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 }
 
-// Handle Order Form Submit
+// Handle Order Form Submit via Web3Forms
 orderForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const t = TRANSLATIONS[currentLang];
 
-  // Honeypot check
+  // Honeypot spam check
   if (orderForm.elements["_honey"].value.trim() !== "") return;
 
   const serviceLabel = orderServiceSelect.options[orderServiceSelect.selectedIndex]?.text || "Consultation";
@@ -1094,9 +1095,9 @@ orderForm.addEventListener("submit", async (e) => {
   orderSubmitBtn.textContent = t.orderSending;
 
   const payload = {
-    _subject: `New Order — ${serviceLabel} (${name})`,
-    _template: "table",
-    _captcha: "false",
+    access_key: WEB3FORMS_KEY,
+    subject: `New Order — ${serviceLabel} (${name})`,
+    from_name: "Astro Yurga Website",
     Service: serviceLabel,
     Name: name,
     "Preferred Contact Method": method,
@@ -1106,8 +1107,12 @@ orderForm.addEventListener("submit", async (e) => {
     "Site Language": currentLang.toUpperCase()
   };
 
+  if (method === "Email" && contact.includes("@")) {
+    payload.replyto = contact;
+  }
+
   try {
-    const response = await fetch(FORMSUBMIT_ENDPOINT, {
+    const response = await fetch(WEB3FORMS_ENDPOINT, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -1116,7 +1121,10 @@ orderForm.addEventListener("submit", async (e) => {
       body: JSON.stringify(payload)
     });
 
-    if (!response.ok) throw new Error("Submit failed");
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Submit failed");
+    }
 
     orderForm.reset();
     orderFormContainer.hidden = true;
