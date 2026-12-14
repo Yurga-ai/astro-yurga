@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Astro Yurga — Modern astrology as an everyday assistant for everyone. Personal Astrological Cabinet and full spectrum of astrological services." />
+  <meta name="description" content="Astro Yurga — Modern astrology as an everyday assistant for everyone. Personal Astrological Cabinet and full spectrum of astrological services from €20." />
   <title>Astro Yurga — Modern Astrology & Personal Astrological Cabinet</title>
 
   <!-- Airy Editorial + Clean Multilingual Fonts (Latin Extended + Cyrillic/Ukrainian) -->
@@ -46,6 +46,7 @@
         <a href="#cabinet" data-i18n="navCabinet">Personal Cabinet</a>
         <a href="#everyday" data-i18n="navEveryday">For Everyone</a>
         <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
         <a href="#contact" data-i18n="navContact">Contacts</a>
       </nav>
 
@@ -80,6 +81,7 @@
       <a href="#cabinet" data-i18n="navCabinet">Personal Cabinet</a>
       <a href="#everyday" data-i18n="navEveryday">For Everyone</a>
       <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
       <a href="#contact" data-i18n="navContact">Contacts</a>
     </nav>
   </header>
@@ -106,7 +108,7 @@
             </a>
           </div>
           <p class="hero-note" data-i18n="heroNote">
-            Personal consultations & digital tools · Worldwide online
+            Personal consultations & digital tools · Services from €20 · Worldwide online
           </p>
         </div>
 
@@ -153,12 +155,12 @@
               A dedicated private space created around your birth chart — designed to grow with modular tools as your goals evolve.
             </p>
             <div class="cabinet-actions">
-              <button type="button" class="btn btn-primary" id="openCabinetModalBtn" data-i18n="btnDetails">
-                View Details
+              <button type="button" class="btn btn-primary" id="orderCabinetBtn" data-i18n="btnOrder">
+                Order
               </button>
-              <a href="#contact" class="btn btn-ghost" data-i18n="btnRequestCabinet">
-                Order My Cabinet
-              </a>
+              <button type="button" class="btn btn-ghost" id="openCabinetModalBtn" data-i18n="btnDetails">
+                Details
+              </button>
             </div>
           </div>
 
@@ -199,13 +201,8 @@
           </p>
         </div>
 
-        <div class="sphere-tabs" id="sphereTabs" role="tablist">
-          <!-- Rendered dynamically by app.js -->
-        </div>
-
-        <div class="sphere-panel glass-card" id="spherePanel" role="tabpanel" aria-live="polite">
-          <!-- Rendered dynamically by app.js -->
-        </div>
+        <div class="sphere-tabs" id="sphereTabs" role="tablist"></div>
+        <div class="sphere-panel glass-card" id="spherePanel" role="tabpanel" aria-live="polite"></div>
       </div>
     </section>
 
@@ -216,12 +213,37 @@
           <span class="section-kicker" data-i18n="servicesKicker">Full Spectrum</span>
           <h2 data-i18n="servicesTitle">Astrological Services</h2>
           <p class="section-lead" data-i18n="servicesLead">
-            Click any card to read full details, deliverables, and how to book.
+            Open full details on any service or click Order to send your request directly.
           </p>
         </div>
 
-        <div class="services-grid" id="servicesGrid">
-          <!-- Rendered dynamically by app.js -->
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Individual Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="pricing-box glass-card">
+          <div class="pricing-main">
+            <span class="section-kicker" data-i18n="pricingKicker">Transparent Approach</span>
+            <h2 data-i18n="pricingTitle">Individual Pricing Tailored to Your Request</h2>
+            <p class="section-lead" data-i18n="pricingText">
+              Every chart and life question is unique, so the exact cost is calculated individually. It depends on the depth of analysis, the complexity of your request, the number of charts or cabinet tools involved, and your preferred format. You always receive a clear quote before we begin.
+            </p>
+            <div class="pricing-factors" id="pricingFactors"></div>
+          </div>
+
+          <div class="pricing-badge-card">
+            <span class="pricing-from-label" data-i18n="pricingFromLabel">Astrological services start</span>
+            <div class="pricing-amount" data-i18n="pricingMinValue">from €20</div>
+            <p class="pricing-note" data-i18n="pricingNote">
+              Exact cost is confirmed individually after reviewing your request.
+            </p>
+            <button type="button" class="btn btn-primary pricing-cta" id="pricingOrderBtn" data-i18n="pricingCta">
+              Request a Quote
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -239,11 +261,11 @@
           </div>
 
           <div class="contact-cards">
-            <a class="contact-item" href="mailto:astro_yurga@gmail.com">
+            <a class="contact-item" href="mailto:tubewind.yurga@gmail.com">
               <span class="contact-icon" aria-hidden="true">✉</span>
               <div>
                 <span class="contact-label" data-i18n="contactEmailLabel">Email</span>
-                <strong>astro_yurga@gmail.com</strong>
+                <strong>tubewind.yurga@gmail.com</strong>
               </div>
             </a>
 
@@ -301,8 +323,91 @@
       </div>
 
       <div class="modal-footer">
-        <a href="mailto:astro_yurga@gmail.com" class="btn btn-primary" id="modalBookEmail"></a>
+        <button type="button" class="btn btn-primary" id="modalOrderBtn"></button>
         <a href="#contact" class="btn btn-outline" id="modalCallLink"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Request Modal -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle" hidden>
+    <div class="modal-dialog order-dialog">
+      <button type="button" class="modal-close" id="orderClose" aria-label="Close">✕</button>
+
+      <!-- Form State -->
+      <div id="orderFormContainer">
+        <div class="modal-kicker" data-i18n="orderKicker">Service Request</div>
+        <h3 class="modal-title" id="orderModalTitle" data-i18n="orderTitle">Order an Astrological Service</h3>
+        <p class="order-subtitle" data-i18n="orderSubtitle">
+          Leave your details and preferred way to reply. You will receive a personal response with timing and an individual quote (services from €20).
+        </p>
+
+        <form id="orderForm" class="order-form" novalidate>
+          <!-- Honeypot field against spam bots -->
+          <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" />
+
+          <div class="form-group">
+            <label for="orderService" data-i18n="fieldService">Selected service</label>
+            <select id="orderService" name="service" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="orderName">
+              <span data-i18n="fieldName">Your name</span> <span class="req">*</span>
+            </label>
+            <input type="text" id="orderName" name="name" required autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <span class="form-label-text">
+              <span data-i18n="fieldMethod">Preferred contact method</span> <span class="req">*</span>
+            </span>
+            <div class="method-grid" id="methodGrid" role="radiogroup"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="orderContact">
+              <span data-i18n="fieldContact">Your contact details</span> <span class="req">*</span>
+            </label>
+            <input type="text" id="orderContact" name="contact" required />
+          </div>
+
+          <div class="form-group">
+            <label for="orderBirth" data-i18n="fieldBirth">Birth date, time & city (optional)</label>
+            <input type="text" id="orderBirth" name="birthInfo" />
+          </div>
+
+          <div class="form-group">
+            <label for="orderMessage" data-i18n="fieldMessage">Your request or questions (optional)</label>
+            <textarea id="orderMessage" name="message" rows="3"></textarea>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <div class="order-actions">
+            <button type="submit" class="btn btn-primary btn-full" id="orderSubmitBtn" data-i18n="orderSubmit">
+              Send Request
+            </button>
+          </div>
+
+          <div class="fallback-box" id="fallbackBox" hidden>
+            <a href="#" class="btn btn-outline btn-full" id="fallbackMailLink" data-i18n="orderFallbackMail">
+              Send via Email App
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div id="orderSuccessContainer" class="order-success" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h3 data-i18n="orderSuccessTitle">Request Sent</h3>
+        <p data-i18n="orderSuccessText">
+          Thank you! Your order has been sent to Astro Yurga. I will contact you shortly via your chosen channel to confirm details and individual pricing.
+        </p>
+        <button type="button" class="btn btn-primary" id="orderSuccessClose" data-i18n="orderClose">
+          Close
+        </button>
       </div>
     </div>
   </div>

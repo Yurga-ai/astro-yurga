@@ -1,7 +1,11 @@
 /* =========================================================
-   ASTRO YURGA — Multilingual Engine (7 Languages) & Interactive UI
+   ASTRO YURGA — Multilingual Engine (7 Languages),
+   Service Order Modal & Email Delivery (FormSubmit + Fallback)
    Default: English (en) | Switchable: es, pt, fr, de, uk, ru
    ========================================================= */
+
+const CONTACT_EMAIL = "tubewind.yurga@gmail.com";
+const FORMSUBMIT_ENDPOINT = `[https://formsubmit.co/ajax/$](https://formsubmit.co/ajax/$){CONTACT_EMAIL}`;
 
 const TRANSLATIONS = {
   en: {
@@ -9,13 +13,14 @@ const TRANSLATIONS = {
     navCabinet: "Personal Cabinet",
     navEveryday: "For Everyone",
     navServices: "Services",
+    navPricing: "Pricing",
     navContact: "Contacts",
     heroBadge: "Modern Practical Astrology",
     heroTitle: "Clear cosmic navigation for real life and every profession",
     heroSubtitle: "Astrology without mysticism or noise — an intuitive daily assistant and your own expandable Personal Astrological Cabinet.",
     heroCtaCabinet: "Explore Personal Cabinet",
     heroCtaServices: "All Services",
-    heroNote: "Personal consultations & digital tools · Worldwide online",
+    heroNote: "Personal consultations & digital tools · Services from €20 · Worldwide online",
     heroCardLabel: "Flagship Ecosystem",
     heroCardTitle: "Personal Astrological Cabinet",
     tagNatal: "Natal Core",
@@ -24,8 +29,8 @@ const TRANSLATIONS = {
     cabinetKicker: "Flagship Service",
     cabinetTitle: "Your Personal Astrological Cabinet",
     cabinetLead: "A dedicated private space built around your birth chart — designed to grow with modular tools as your goals evolve.",
-    btnDetails: "View Details",
-    btnRequestCabinet: "Order My Cabinet",
+    btnDetails: "Details",
+    btnOrder: "Order",
     mod1: "Natal Vault & Archive",
     mod2: "Personal Transit Radar",
     mod3: "Lunar & Timing Planner",
@@ -36,8 +41,15 @@ const TRANSLATIONS = {
     everydayLead: "Select a sphere to see how astrological timing and self-knowledge support real decisions.",
     servicesKicker: "Full Spectrum",
     servicesTitle: "Astrological Services",
-    servicesLead: "Click any card to read full details, deliverables, and how to book.",
-    cardMore: "Details →",
+    servicesLead: "Open full details on any service or click Order to send your request directly.",
+    pricingKicker: "Transparent Approach",
+    pricingTitle: "Individual Pricing Tailored to Your Request",
+    pricingText: "Every chart and life question is unique, so the exact cost is calculated individually. It depends on the depth of analysis, the complexity of your request, the number of charts or cabinet tools involved, and your preferred format. You always receive a clear quote before we begin.",
+    pricingFactors: ["Depth & complexity", "Number of charts or tools", "Written, online, or cabinet format"],
+    pricingFromLabel: "Astrological services start",
+    pricingMinValue: "from €20",
+    pricingNote: "Exact cost is confirmed individually after reviewing your request.",
+    pricingCta: "Request a Quote",
     contactKicker: "Direct Connection",
     contactTitle: "Start Your Consultation or Personal Cabinet",
     contactLead: "Reach out by email or phone in any of the 7 languages.",
@@ -47,11 +59,38 @@ const TRANSLATIONS = {
     footerTagline: "Light. Precision. Personal Navigation.",
     modalIncludesTitle: "What’s included",
     modalIdealLabel: "Ideal for:",
-    modalBookEmail: "Request via Email",
-    modalCallLink: "View Phones",
+    modalCallLink: "Contacts",
+    orderKicker: "Service Request",
+    orderTitle: "Order an Astrological Service",
+    orderSubtitle: "Leave your details and preferred way to reply. You will receive a personal response with timing and an individual quote (services from €20).",
+    fieldService: "Selected service",
+    fieldName: "Your name",
+    fieldNamePh: "e.g., Alex Morgan",
+    fieldMethod: "Preferred contact method",
+    fieldContact: "Your contact details",
+    fieldBirth: "Birth date, time & city (optional)",
+    fieldBirthPh: "e.g., 14.11.1990, 08:30, Dublin",
+    fieldMessage: "Your request or questions (optional)",
+    fieldMessagePh: "Briefly describe what you would like to explore...",
+    orderSubmit: "Send Request",
+    orderSending: "Sending...",
+    orderSuccessTitle: "Request Sent",
+    orderSuccessText: "Thank you! Your request has been sent to Astro Yurga. I will reach out shortly via your selected contact method to confirm details and individual pricing.",
+    orderClose: "Close",
+    orderValidationError: "Please enter your name, choose a contact method, and fill in your contact details.",
+    orderNetworkError: "Direct sending did not go through right now. You can send your filled request in one click via your email app below.",
+    orderFallbackMail: "Send via Email App",
+    serviceGeneral: "Individual Consultation / Price Inquiry",
+    methods: [
+      { id: "Email", label: "✉ Email", placeholder: "you@example.com" },
+      { id: "Telegram", label: "✈ Telegram", placeholder: "@username or +380..." },
+      { id: "WhatsApp", label: "💬 WhatsApp", placeholder: "+353 / +380..." },
+      { id: "Phone / Viber", label: "☏ Phone / Viber", placeholder: "+353 / +380..." }
+    ],
     cabinetModal: {
+      id: "cabinet",
       kicker: "Flagship Service",
-      title: "Creation of a Personal Astrological Cabinet",
+      title: "Personal Astrological Cabinet",
       desc: "Your own structured digital space built around your verified birth chart. Instead of scattered files and one-time readings, everything lives in one clean cabinet that can be continuously expanded with new analytical tools.",
       includes: [
         "Personal profile with rectified natal chart, key strengths, and consultation archive",
@@ -88,13 +127,14 @@ const TRANSLATIONS = {
     navCabinet: "Gabinete Personal",
     navEveryday: "Para Todos",
     navServices: "Servicios",
+    navPricing: "Tarifas",
     navContact: "Contacto",
     heroBadge: "Astrología Moderna y Práctica",
     heroTitle: "Navegación cósmica clara para la vida real y cualquier profesión",
     heroSubtitle: "Astrología sin misticismo ni ruido: un asistente diario intuitivo y tu propio Gabinete Astrológico Personal ampliable.",
     heroCtaCabinet: "Ver Gabinete Personal",
     heroCtaServices: "Todos los Servicios",
-    heroNote: "Consultas personales y herramientas digitales · Online en todo el mundo",
+    heroNote: "Consultas personales y herramientas digitales · Desde 20 € · Online en todo el mundo",
     heroCardLabel: "Ecosistema Principal",
     heroCardTitle: "Gabinete Astrológico Personal",
     tagNatal: "Carta Natal",
@@ -103,8 +143,8 @@ const TRANSLATIONS = {
     cabinetKicker: "Servicio Estrella",
     cabinetTitle: "Tu Gabinete Astrológico Personal",
     cabinetLead: "Un espacio privado creado en torno a tu carta natal, listo para crecer con nuevos módulos y herramientas según tus metas.",
-    btnDetails: "Más detalles",
-    btnRequestCabinet: "Solicitar mi Gabinete",
+    btnDetails: "Detalles",
+    btnOrder: "Pedir",
     mod1: "Archivo y Carta Natal",
     mod2: "Radar Personal de Tránsitos",
     mod3: "Agenda Lunar y de Tiempos",
@@ -115,8 +155,15 @@ const TRANSLATIONS = {
     everydayLead: "Elige un ámbito para descubrir cómo el ritmo astrológico respalda decisiones reales.",
     servicesKicker: "Catálogo Completo",
     servicesTitle: "Servicios Astrológicos",
-    servicesLead: "Pulsa cualquier tarjeta para ver el detalle completo y cómo reservar.",
-    cardMore: "Detalles →",
+    servicesLead: "Abre los detalles de cualquier servicio o pulsa Pedir para enviar tu solicitud.",
+    pricingKicker: "Enfoque Transparente",
+    pricingTitle: "Cálculo Individual Adaptado a tu Consulta",
+    pricingText: "Cada carta y situación es única, por lo que el precio se calcula de forma individual. Depende de la profundidad del estudio, la complejidad de la solicitud, el número de cartas o herramientas del gabinete y el formato elegido. Siempre acordamos el presupuesto antes de comenzar.",
+    pricingFactors: ["Profundidad y complejidad", "Número de cartas o módulos", "Formato escrito, online o gabinete"],
+    pricingFromLabel: "Servicios astrológicos",
+    pricingMinValue: "desde 20 €",
+    pricingNote: "El importe exacto se confirma de forma individual tras revisar tu solicitud.",
+    pricingCta: "Solicitar presupuesto",
     contactKicker: "Contacto Directo",
     contactTitle: "Inicia tu consulta o Gabinete Personal",
     contactLead: "Escríbeme por correo o teléfono en cualquiera de los 7 idiomas.",
@@ -126,11 +173,38 @@ const TRANSLATIONS = {
     footerTagline: "Ligereza. Precisión. Navegación Personal.",
     modalIncludesTitle: "Qué incluye",
     modalIdealLabel: "Ideal para:",
-    modalBookEmail: "Solicitar por Email",
-    modalCallLink: "Ver Teléfonos",
+    modalCallLink: "Contactos",
+    orderKicker: "Solicitud de Servicio",
+    orderTitle: "Solicitar Servicio Astrológico",
+    orderSubtitle: "Deja tus datos y el medio por el que prefieres recibir respuesta. Te responderé personalmente con plazos y presupuesto individual (desde 20 €).",
+    fieldService: "Servicio elegido",
+    fieldName: "Tu nombre",
+    fieldNamePh: "Ej.: Sofía Martínez",
+    fieldMethod: "Medio de respuesta preferido",
+    fieldContact: "Tus datos de contacto",
+    fieldBirth: "Fecha, hora y ciudad de nacimiento (opcional)",
+    fieldBirthPh: "Ej.: 14.11.1990, 08:30, Madrid",
+    fieldMessage: "Tu consulta o comentarios (opcional)",
+    fieldMessagePh: "Cuéntame brevemente qué te gustaría explorar...",
+    orderSubmit: "Enviar solicitud",
+    orderSending: "Enviando...",
+    orderSuccessTitle: "Solicitud enviada",
+    orderSuccessText: "¡Gracias! Tu solicitud ha sido enviada a Astro Yurga. Me pondré en contacto contigo muy pronto por el medio elegido para confirmar detalles y precio.",
+    orderClose: "Cerrar",
+    orderValidationError: "Por favor, indica tu nombre, selecciona un medio de contacto y escribe tus datos.",
+    orderNetworkError: "El envío directo no pudo completarse ahora. Puedes enviar tu solicitud en un clic desde tu app de correo.",
+    orderFallbackMail: "Enviar por app de correo",
+    serviceGeneral: "Consulta individual / Presupuesto",
+    methods: [
+      { id: "Email", label: "✉ Email", placeholder: "nombre@ejemplo.com" },
+      { id: "Telegram", label: "✈ Telegram", placeholder: "@usuario o +34..." },
+      { id: "WhatsApp", label: "💬 WhatsApp", placeholder: "+34 / +353..." },
+      { id: "Phone / Viber", label: "☏ Teléfono / Viber", placeholder: "+34 / +353..." }
+    ],
     cabinetModal: {
+      id: "cabinet",
       kicker: "Servicio Estrella",
-      title: "Creación del Gabinete Astrológico Personal",
+      title: "Gabinete Astrológico Personal",
       desc: "Tu propio espacio digital estructurado en torno a tu carta natal verificada. En lugar de notas dispersas, todo convive en un gabinete limpio que puede ampliarse continuamente con nuevas herramientas.",
       includes: [
         "Perfil personal con carta natal rectificada, fortalezas clave y archivo de consultas",
@@ -167,13 +241,14 @@ const TRANSLATIONS = {
     navCabinet: "Gabinete Pessoal",
     navEveryday: "Para Todos",
     navServices: "Serviços",
+    navPricing: "Valores",
     navContact: "Contatos",
     heroBadge: "Astrologia Moderna e Prática",
     heroTitle: "Navegação cósmica clara para a vida real e qualquer profissão",
     heroSubtitle: "Astrologia sem misticismo ou ruído — uma assistente diária intuitiva e o seu próprio Gabinete Astrológico Pessoal expansível.",
     heroCtaCabinet: "Conhecer Gabinete Pessoal",
     heroCtaServices: "Todos os Serviços",
-    heroNote: "Consultas pessoais e ferramentas digitais · Online para todo o mundo",
+    heroNote: "Consultas pessoais e ferramentas digitais · A partir de 20 € · Online",
     heroCardLabel: "Ecossistema Principal",
     heroCardTitle: "Gabinete Astrológico Pessoal",
     tagNatal: "Mapa Natal",
@@ -182,8 +257,8 @@ const TRANSLATIONS = {
     cabinetKicker: "Serviço Principal",
     cabinetTitle: "Seu Gabinete Astrológico Pessoal",
     cabinetLead: "Um espaço privado criado em torno do seu mapa natal — pronto para crescer com novos módulos e ferramentas conforme seus objetivos evoluem.",
-    btnDetails: "Ver detalhes",
-    btnRequestCabinet: "Solicitar meu Gabinete",
+    btnDetails: "Detalhes",
+    btnOrder: "Pedir",
     mod1: "Arquivo e Mapa Natal",
     mod2: "Radar Pessoal de Trânsitos",
     mod3: "Agenda Lunar e de Prazos",
@@ -194,8 +269,15 @@ const TRANSLATIONS = {
     everydayLead: "Escolha uma área para ver como o ritmo astrológico apoia decisões concretas.",
     servicesKicker: "Catálogo Completo",
     servicesTitle: "Serviços Astrológicos",
-    servicesLead: "Clique em qualquer cartão para ver todos os detalhes e como agendar.",
-    cardMore: "Detalhes →",
+    servicesLead: "Veja todos os detalhes de cada serviço ou clique em Pedir para enviar sua solicitação.",
+    pricingKicker: "Abordagem Transparente",
+    pricingTitle: "Valor Calculado Individualmente para o Seu Pedido",
+    pricingText: "Cada mapa e objetivo é único, por isso o investimento é definido individualmente. Ele varia conforme a profundidade da análise, a complexidade da questão, o número de mapas ou ferramentas do gabinete e o formato escolhido. O orçamento exato é sempre informado antes do início.",
+    pricingFactors: ["Profundidade e complexidade", "Número de mapas ou módulos", "Formato escrito, online ou gabinete"],
+    pricingFromLabel: "Serviços astrológicos",
+    pricingMinValue: "a partir de 20 €",
+    pricingNote: "O valor final é confirmado individualmente após análise do seu pedido.",
+    pricingCta: "Solicitar orçamento",
     contactKicker: "Contato Direto",
     contactTitle: "Inicie sua consulta ou Gabinete Pessoal",
     contactLead: "Entre em contato por e-mail ou telefone em qualquer um dos 7 idiomas.",
@@ -205,11 +287,38 @@ const TRANSLATIONS = {
     footerTagline: "Leveza. Precisão. Navegação Pessoal.",
     modalIncludesTitle: "O que inclui",
     modalIdealLabel: "Ideal para:",
-    modalBookEmail: "Solicitar por E-mail",
-    modalCallLink: "Ver Telefones",
+    modalCallLink: "Contatos",
+    orderKicker: "Pedido de Serviço",
+    orderTitle: "Solicitar Serviço Astrológico",
+    orderSubtitle: "Informe seus dados e o canal de retorno preferido. Você receberá uma resposta pessoal com prazos e valor individual (a partir de 20 €).",
+    fieldService: "Serviço escolhido",
+    fieldName: "Seu nome",
+    fieldNamePh: "Ex.: Lucas Silva",
+    fieldMethod: "Forma de retorno preferida",
+    fieldContact: "Seu contato",
+    fieldBirth: "Data, hora e cidade de nascimento (opcional)",
+    fieldBirthPh: "Ex.: 14.11.1990, 08:30, Lisboa",
+    fieldMessage: "Sua solicitação ou dúvidas (opcional)",
+    fieldMessagePh: "Conte brevemente o que gostaria de explorar...",
+    orderSubmit: "Enviar pedido",
+    orderSending: "Enviando...",
+    orderSuccessTitle: "Pedido enviado",
+    orderSuccessText: "Obrigado! Seu pedido foi enviado para Astro Yurga. Entrarei em contato em breve pelo canal escolhido para confirmar detalhes e valor.",
+    orderClose: "Fechar",
+    orderValidationError: "Por favor, informe seu nome, escolha um canal de retorno e preencha seu contato.",
+    orderNetworkError: "Não foi possível enviar diretamente agora. Você pode enviar seu pedido em um clique pelo seu app de e-mail.",
+    orderFallbackMail: "Enviar pelo app de e-mail",
+    serviceGeneral: "Consulta individual / Orçamento",
+    methods: [
+      { id: "Email", label: "✉ E-mail", placeholder: "voce@exemplo.com" },
+      { id: "Telegram", label: "✈ Telegram", placeholder: "@usuario ou +351..." },
+      { id: "WhatsApp", label: "💬 WhatsApp", placeholder: "+351 / +55..." },
+      { id: "Phone / Viber", label: "☏ Telefone / Viber", placeholder: "+351 / +55..." }
+    ],
     cabinetModal: {
+      id: "cabinet",
       kicker: "Serviço Principal",
-      title: "Criação do Gabinete Astrológico Pessoal",
+      title: "Gabinete Astrológico Pessoal",
       desc: "Seu próprio ambiente digital estruturado a partir do seu mapa natal verificado. Tudo reunido em um gabinete leve que pode receber novas ferramentas analíticas continuamente.",
       includes: [
         "Perfil pessoal com mapa natal retificado, pontos fortes e arquivo de consultas",
@@ -246,13 +355,14 @@ const TRANSLATIONS = {
     navCabinet: "Cabinet Personnel",
     navEveryday: "Pour Tous",
     navServices: "Services",
+    navPricing: "Tarifs",
     navContact: "Contacts",
     heroBadge: "Astrologie Moderne & Pratique",
     heroTitle: "Une navigation cosmique claire pour la vie réelle et chaque métier",
     heroSubtitle: "L’astrologie sans mysticisme ni bruit — un assistant quotidien intuitif et votre propre Cabinet Astrologique Personnel évolutif.",
     heroCtaCabinet: "Découvrir le Cabinet",
     heroCtaServices: "Tous les Services",
-    heroNote: "Consultations privées & outils numériques · En ligne dans le monde entier",
+    heroNote: "Consultations privées & outils numériques · À partir de 20 € · En ligne",
     heroCardLabel: "Écosystème Phare",
     heroCardTitle: "Cabinet Astrologique Personnel",
     tagNatal: "Thème Natal",
@@ -261,8 +371,8 @@ const TRANSLATIONS = {
     cabinetKicker: "Service Phare",
     cabinetTitle: "Votre Cabinet Astrologique Personnel",
     cabinetLead: "Un espace privé conçu autour de votre thème natal — pensé pour s’enrichir de nouveaux outils modulaires au fil de vos projets.",
-    btnDetails: "En savoir plus",
-    btnRequestCabinet: "Créer mon Cabinet",
+    btnDetails: "Détails",
+    btnOrder: "Commander",
     mod1: "Archives & Thème Natal",
     mod2: "Radar Personnel de Transits",
     mod3: "Agenda Lunaire & Rythmes",
@@ -273,8 +383,15 @@ const TRANSLATIONS = {
     everydayLead: "Sélectionnez un univers pour voir comment le timing astrologique éclaire vos choix concrets.",
     servicesKicker: "Gamme Complète",
     servicesTitle: "Services Astrologiques",
-    servicesLead: "Cliquez sur une carte pour découvrir les détails complets et réserver.",
-    cardMore: "Détails →",
+    servicesLead: "Consultez les détails d’un service ou cliquez sur Commander pour envoyer votre demande.",
+    pricingKicker: "Approche Transparente",
+    pricingTitle: "Tarification Individuelle Adaptée à Votre Demande",
+    pricingText: "Chaque thème et chaque question étant uniques, le tarif est établi sur mesure. Il dépend de la profondeur de l’analyse, de la complexité du besoin, du nombre de thèmes ou de modules du cabinet ainsi que du format souhaité. Le montant exact est toujours confirmé avant le début du travail.",
+    pricingFactors: ["Profondeur & complexité", "Nombre de thèmes ou d’outils", "Format écrit, visio ou cabinet"],
+    pricingFromLabel: "Services astrologiques",
+    pricingMinValue: "à partir de 20 €",
+    pricingNote: "Le tarif précis est confirmé individuellement après étude de votre demande.",
+    pricingCta: "Demander un devis",
     contactKicker: "Contact Direct",
     contactTitle: "Démarrer une consultation ou votre Cabinet Personnel",
     contactLead: "Contactez-moi par e-mail ou téléphone dans l’une des 7 langues.",
@@ -284,11 +401,38 @@ const TRANSLATIONS = {
     footerTagline: "Légèreté. Précision. Navigation Personnelle.",
     modalIncludesTitle: "Ce qui est inclus",
     modalIdealLabel: "Idéal pour :",
-    modalBookEmail: "Demander par E-mail",
-    modalCallLink: "Voir les Téléphones",
+    modalCallLink: "Contacts",
+    orderKicker: "Demande de Service",
+    orderTitle: "Commander un Service Astrologique",
+    orderSubtitle: "Indiquez vos coordonnées et votre canal de réponse préféré. Vous recevrez une réponse personnalisée avec les délais et un tarif sur mesure (à partir de 20 €).",
+    fieldService: "Service choisi",
+    fieldName: "Votre nom",
+    fieldNamePh: "Ex. : Camille Laurent",
+    fieldMethod: "Canal de réponse souhaité",
+    fieldContact: "Vos coordonnées",
+    fieldBirth: "Date, heure et ville de naissance (facultatif)",
+    fieldBirthPh: "Ex. : 14.11.1990, 08:30, Paris",
+    fieldMessage: "Votre demande ou questions (facultatif)",
+    fieldMessagePh: "Décrivez brièvement ce que vous souhaitez explorer...",
+    orderSubmit: "Envoyer la demande",
+    orderSending: "Envoi en cours...",
+    orderSuccessTitle: "Demande envoyée",
+    orderSuccessText: "Merci ! Votre demande a bien été transmise à Astro Yurga. Je vous répondrai rapidement via le canal choisi pour convenir des détails et du tarif.",
+    orderClose: "Fermer",
+    orderValidationError: "Veuillez saisir votre nom, choisir un moyen de contact et renseigner vos coordonnées.",
+    orderNetworkError: "L’envoi direct n’a pas abouti pour le moment. Vous pouvez envoyer votre demande en un clic via votre messagerie.",
+    orderFallbackMail: "Envoyer via mon e-mail",
+    serviceGeneral: "Consultation individuelle / Devis",
+    methods: [
+      { id: "Email", label: "✉ E-mail", placeholder: "nom@exemple.com" },
+      { id: "Telegram", label: "✈ Telegram", placeholder: "@pseudo ou +33..." },
+      { id: "WhatsApp", label: "💬 WhatsApp", placeholder: "+33 / +353..." },
+      { id: "Phone / Viber", label: "☏ Téléphone / Viber", placeholder: "+33 / +353..." }
+    ],
     cabinetModal: {
+      id: "cabinet",
       kicker: "Service Phare",
-      title: "Création de votre Cabinet Astrologique Personnel",
+      title: "Cabinet Astrologique Personnel",
       desc: "Votre espace numérique privé bâti autour de votre thème natal vérifié. Finis les documents éparpillés : tout est réuni dans un cabinet clair, prêt à accueillir de nouveaux outils au fil du temps.",
       includes: [
         "Profil personnel avec thème natal rectifié, atouts majeurs et archives de consultations",
@@ -325,13 +469,14 @@ const TRANSLATIONS = {
     navCabinet: "Persönliches Kabinett",
     navEveryday: "Für Alle",
     navServices: "Leistungen",
+    navPricing: "Preise",
     navContact: "Kontakt",
     heroBadge: "Moderne Praktische Astrologie",
     heroTitle: "Klare kosmische Navigation für das echte Leben und jeden Beruf",
     heroSubtitle: "Astrologie ohne Mystizismus oder Ballast — ein intuitiver Alltagsbegleiter und Ihr eigenes, erweiterbares Persönliches Astrologisches Kabinett.",
     heroCtaCabinet: "Kabinett entdecken",
     heroCtaServices: "Alle Leistungen",
-    heroNote: "Persönliche Beratungen & digitale Tools · Weltweit online",
+    heroNote: "Persönliche Beratungen & digitale Tools · Ab 20 € · Weltweit online",
     heroCardLabel: "Flaggschiff-Ökosystem",
     heroCardTitle: "Persönliches Astrologisches Kabinett",
     tagNatal: "Geburtshoroskop",
@@ -340,8 +485,8 @@ const TRANSLATIONS = {
     cabinetKicker: "Hauptleistung",
     cabinetTitle: "Ihr Persönliches Astrologisches Kabinett",
     cabinetLead: "Ein privater digitaler Raum rund um Ihr Geburtshoroskop — modular aufgebaut, damit er jederzeit um neue Tools erweitert werden kann.",
-    btnDetails: "Details ansehen",
-    btnRequestCabinet: "Kabinett anfragen",
+    btnDetails: "Details",
+    btnOrder: "Bestellen",
     mod1: "Natal-Archiv & Profil",
     mod2: "Persönlicher Transit-Radar",
     mod3: "Mond- & Timing-Planer",
@@ -349,11 +494,18 @@ const TRANSLATIONS = {
     mod5: "Erweiterbare Spezial-Tools",
     everydayKicker: "Universeller Begleiter",
     everydayTitle: "Astrologie unterstützt jeden Menschen — unabhängig vom Beruf",
-    everydayLead: "Wählen Sie einen Bereich, um zu sehen, wie astro-logisches Timing konkrete Entscheidungen stärkt.",
+    everydayLead: "Wählen Sie einen Bereich, um zu sehen, wie astrologisches Timing konkrete Entscheidungen stärkt.",
     servicesKicker: "Gesamtes Spektrum",
     servicesTitle: "Astrologische Leistungen",
-    servicesLead: "Klicken Sie auf eine Karte für vollständige Details und Buchungsmöglichkeiten.",
-    cardMore: "Details →",
+    servicesLead: "Öffnen Sie Details zu jeder Leistung oder klicken Sie auf Bestellen, um direkt anzufragen.",
+    pricingKicker: "Transparenter Ansatz",
+    pricingTitle: "Individuelle Preisgestaltung nach Ihrem Bedarf",
+    pricingText: "Jedes Horoskop und jedes Anliegen ist einzigartig, daher wird der genaue Preis individuell berechnet. Er richtet sich nach Analysetiefe, Komplexität, Anzahl der Horoskope oder Kabinett-Module sowie dem gewünschten Format. Vor Beginn erhalten Sie stets eine klare Preisauskunft.",
+    pricingFactors: ["Tiefe & Komplexität", "Anzahl der Horoskope / Tools", "Schriftlich, Online oder Kabinett"],
+    pricingFromLabel: "Astrologische Leistungen",
+    pricingMinValue: "ab 20 €",
+    pricingNote: "Der genaue Preis wird nach Prüfung Ihrer Anfrage individuell bestätigt.",
+    pricingCta: "Preis anfragen",
     contactKicker: "Direkter Kontakt",
     contactTitle: "Starten Sie Ihre Beratung oder Ihr Persönliches Kabinett",
     contactLead: "Kontaktieren Sie mich per E-Mail oder Telefon in einer der 7 Sprachen.",
@@ -363,11 +515,38 @@ const TRANSLATIONS = {
     footerTagline: "Leichtigkeit. Präzision. Persönliche Navigation.",
     modalIncludesTitle: "Leistungsumfang",
     modalIdealLabel: "Ideal für:",
-    modalBookEmail: "Per E-Mail anfragen",
-    modalCallLink: "Telefonnummern",
+    modalCallLink: "Kontakt",
+    orderKicker: "Service-Anfrage",
+    orderTitle: "Astrologische Leistung bestellen",
+    orderSubtitle: "Hinterlassen Sie Ihre Daten und Ihren bevorzugten Rückmeldeweg. Sie erhalten eine persönliche Antwort mit Zeitrahmen und individuellem Angebot (ab 20 €).",
+    fieldService: "Gewählte Leistung",
+    fieldName: "Ihr Name",
+    fieldNamePh: "z. B. Anna Weber",
+    fieldMethod: "Bevorzugter Kontaktweg",
+    fieldContact: "Ihre Kontaktdaten",
+    fieldBirth: "Geburtsdatum, -zeit & -ort (optional)",
+    fieldBirthPh: "z. B. 14.11.1990, 08:30, Berlin",
+    fieldMessage: "Ihr Anliegen oder Fragen (optional)",
+    fieldMessagePh: "Beschreiben Sie kurz, was Sie klären möchten...",
+    orderSubmit: "Anfrage senden",
+    orderSending: "Wird gesendet...",
+    orderSuccessTitle: "Anfrage gesendet",
+    orderSuccessText: "Vielen Dank! Ihre Anfrage wurde an Astro Yurga übermittelt. Ich melde mich zeitnah über Ihren gewählten Kanal zu Details und Preis.",
+    orderClose: "Schließen",
+    orderValidationError: "Bitte geben Sie Ihren Namen ein, wählen Sie einen Kontaktweg und tragen Sie Ihre Kontaktdaten ein.",
+    orderNetworkError: "Der Direktversand hat gerade nicht geklappt. Sie können Ihre Anfrage mit einem Klick über Ihre E-Mail-App senden.",
+    orderFallbackMail: "Über E-Mail-App senden",
+    serviceGeneral: "Individuelle Beratung / Preisanfrage",
+    methods: [
+      { id: "Email", label: "✉ E-Mail", placeholder: "name@beispiel.de" },
+      { id: "Telegram", label: "✈ Telegram", placeholder: "@benutzername oder +49..." },
+      { id: "WhatsApp", label: "💬 WhatsApp", placeholder: "+49 / +353..." },
+      { id: "Phone / Viber", label: "☏ Telefon / Viber", placeholder: "+49 / +353..." }
+    ],
     cabinetModal: {
+      id: "cabinet",
       kicker: "Hauptleistung",
-      title: "Erstellung eines Persönlichen Astrologischen Kabinetts",
+      title: "Persönliches Astrologisches Kabinett",
       desc: "Ihr eigener strukturierter Online-Bereich auf Basis Ihres präzisen Geburtshoroskops. Statt verstreuter Notizen wächst Ihr Kabinett schrittweise mit zusätzlichen Analyse-Tools mit Ihnen mit.",
       includes: [
         "Persönliches Profil mit rektifiziertem Geburtshoroskop, Stärken und Beratungsarchiv",
@@ -404,13 +583,14 @@ const TRANSLATIONS = {
     navCabinet: "Особистий кабінет",
     navEveryday: "Для кожного",
     navServices: "Послуги",
+    navPricing: "Вартість",
     navContact: "Контакти",
     heroBadge: "Сучасна практична астрологія",
     heroTitle: "Ясна космічна навігація для реального життя та будь-якої професії",
     heroSubtitle: "Астрологія без зайвої містики та шуму — легкий щоденний помічник і ваш власний Особистий астрологічний кабінет із можливістю розширення.",
     heroCtaCabinet: "Про Особистий кабінет",
     heroCtaServices: "Усі послуги",
-    heroNote: "Персональні консультації та цифрові інструменти · Онлайн по всьому світу",
+    heroNote: "Персональні консультації та цифрові інструменти · Від 20 € · Онлайн по всьому світу",
     heroCardLabel: "Флагманська екосистема",
     heroCardTitle: "Особистий астрологічний кабінет",
     tagNatal: "Натальна основа",
@@ -420,7 +600,7 @@ const TRANSLATIONS = {
     cabinetTitle: "Ваш Особистий астрологічний кабінет",
     cabinetLead: "Приватний простір, створений навколо вашої натальної карти, який можна поступово наповнювати новими астрологічними інструментами.",
     btnDetails: "Детальніше",
-    btnRequestCabinet: "Замовити кабінет",
+    btnOrder: "Замовити",
     mod1: "Натальний архів і профіль",
     mod2: "Персональний радар транзитів",
     mod3: "Місячний і подієвий планер",
@@ -431,8 +611,15 @@ const TRANSLATIONS = {
     everydayLead: "Оберіть напрямок, щоб побачити, як астрологічні ритми допомагають приймати точні рішення.",
     servicesKicker: "Повний спектр",
     servicesTitle: "Астрологічні послуги",
-    servicesLead: "Натисніть на будь-яку картку, щоб відкрити докладний опис послуги та способи запису.",
-    cardMore: "Детальніше →",
+    servicesLead: "Відкрийте докладний опис будь-якої послуги або натисніть «Замовити», щоб надіслати заявку.",
+    pricingKicker: "Прозорий підхід",
+    pricingTitle: "Індивідуальний розрахунок вартості під ваш запит",
+    pricingText: "Кожна карта та життєва ситуація унікальні, тому точна вартість розраховується індивідуально. Вона залежить від глибини розбору, складності завдання, кількості карт або інструментів особистого кабінету та зручного для вас формату. Остаточну суму завжди узгоджуємо до початку роботи.",
+    pricingFactors: ["Глибина та складність запиту", "Кількість карт або інструментів", "Письмовий, онлайн чи кабінетний формат"],
+    pricingFromLabel: "Мінімальна вартість послуг",
+    pricingMinValue: "від 20 €",
+    pricingNote: "Точна вартість підтверджується індивідуально після ознайомлення із заявкою.",
+    pricingCta: "Дізнатися вартість",
     contactKicker: "Прямий зв’язок",
     contactTitle: "Почніть із консультації або створення Особистого кабінету",
     contactLead: "Напишіть на пошту або зателефонуйте — спілкування доступне будь-якою із 7 мов.",
@@ -442,11 +629,38 @@ const TRANSLATIONS = {
     footerTagline: "Легкість. Точність. Особиста навігація.",
     modalIncludesTitle: "Що входить",
     modalIdealLabel: "Кому підходить:",
-    modalBookEmail: "Замовити через Email",
-    modalCallLink: "Телефони для зв’язку",
+    modalCallLink: "Контакти",
+    orderKicker: "Оформлення заявки",
+    orderTitle: "Замовити астрологічну послугу",
+    orderSubtitle: "Залиште ваші дані та зручний спосіб зворотного зв’язку. Я зв’яжуся з вами, щоб уточнити деталі, терміни та індивідуальну вартість (послуги від 20 €).",
+    fieldService: "Обрана послуга",
+    fieldName: "Ваше ім’я",
+    fieldNamePh: "Наприклад, Олена",
+    fieldMethod: "Зручний спосіб зворотного зв’язку",
+    fieldContact: "Ваш контакт для зв’язку",
+    fieldBirth: "Дата, час і місто народження (необов’язково)",
+    fieldBirthPh: "Наприклад: 14.11.1990, 08:30, Київ",
+    fieldMessage: "Ваш запит або коментар (необов’язково)",
+    fieldMessagePh: "Коротко опишіть, що вас цікавить...",
+    orderSubmit: "Надіслати заявку",
+    orderSending: "Надсилання...",
+    orderSuccessTitle: "Заявку надіслано",
+    orderSuccessText: "Дякую! Ваша заявка успішно надіслана до Astro Yurga. Я зв’яжуся з вами найближчим часом обраним способом, щоб узгодити деталі й вартість.",
+    orderClose: "Закрити",
+    orderValidationError: "Будь ласка, вкажіть ваше ім’я, оберіть спосіб зворотного зв’язку та введіть контакт.",
+    orderNetworkError: "Пряме надсилання зараз недоступне. Ви можете надіслати заповнену заявку в один клік через ваш поштовий застосунок.",
+    orderFallbackMail: "Надіслати через поштовий застосунок",
+    serviceGeneral: "Індивідуальна консультація / Розрахунок вартості",
+    methods: [
+      { id: "Email", label: "✉ Email", placeholder: "name@example.com" },
+      { id: "Telegram", label: "✈ Telegram", placeholder: "@username або +380..." },
+      { id: "WhatsApp", label: "💬 WhatsApp", placeholder: "+380 / +353..." },
+      { id: "Phone / Viber", label: "☏ Телефон / Viber", placeholder: "+380 / +353..." }
+    ],
     cabinetModal: {
+      id: "cabinet",
       kicker: "Головна послуга",
-      title: "Створення Особистого астрологічного кабінету",
+      title: "Особистий астрологічний кабінет",
       desc: "Ваш власний структурований цифровий простір на основі точної натальної карти. Замість розрізнених файлів усе зберігається в одному зручному кабінеті, який постійно доповнюється новими інструментами під ваші завдання.",
       includes: [
         "Персональний профіль із ректифікованою картою, ключовими талантами та архівом консультацій",
@@ -483,13 +697,14 @@ const TRANSLATIONS = {
     navCabinet: "Личный кабинет",
     navEveryday: "Для каждого",
     navServices: "Услуги",
+    navPricing: "Стоимость",
     navContact: "Контакты",
     heroBadge: "Современная практическая астрология",
     heroTitle: "Ясная космическая навигация для реальной жизни и любой профессии",
     heroSubtitle: "Астрология без лишней мистики и шума — легкий повседневный помощник и ваш собственный Личный астрологический кабинет с возможностью расширения.",
     heroCtaCabinet: "О Личном кабинете",
     heroCtaServices: "Все услуги",
-    heroNote: "Персональные консультации и цифровые инструменты · Онлайн по всему миру",
+    heroNote: "Персональные консультации и цифровые инструменты · От 20 € · Онлайн по всему миру",
     heroCardLabel: "Флагманская экосистема",
     heroCardTitle: "Личный астрологический кабинет",
     tagNatal: "Натальная основа",
@@ -499,7 +714,7 @@ const TRANSLATIONS = {
     cabinetTitle: "Ваш Личный астрологический кабинет",
     cabinetLead: "Приватное пространство, созданное вокруг вашей натальной карты — с возможностью постепенно наполнять его множеством полезных инструментов.",
     btnDetails: "Подробнее",
-    btnRequestCabinet: "Заказать кабинет",
+    btnOrder: "Заказать",
     mod1: "Натальный архив и профиль",
     mod2: "Личный радар транзитов",
     mod3: "Лунный и событийный планер",
@@ -510,8 +725,15 @@ const TRANSLATIONS = {
     everydayLead: "Выберите направление, чтобы увидеть, как астрологические ритмы помогают в реальных задачах.",
     servicesKicker: "Полный спектр",
     servicesTitle: "Астрологические услуги",
-    servicesLead: "Нажмите на любую карточку, чтобы открыть подробное описание услуги и записаться.",
-    cardMore: "Подробнее →",
+    servicesLead: "Откройте подробное описание любой услуги или нажмите «Заказать», чтобы отправить заявку.",
+    pricingKicker: "Прозрачный подход",
+    pricingTitle: "Индивидуальный расчет стоимости под вашу задачу",
+    pricingText: "Каждая карта и жизненная задача уникальны, поэтому точная стоимость рассчитывается индивидуально. Она зависит от глубины анализа, сложности запроса, количества рассматриваемых карт или модулей личного кабинета, а также выбранного формата работы. Итоговая сумма всегда согласовывается до начала работы.",
+    pricingFactors: ["Глубина и сложность запроса", "Количество карт или инструментов", "Письменный, онлайн или кабинетный формат"],
+    pricingFromLabel: "Минимальная стоимость услуг",
+    pricingMinValue: "от 20 €",
+    pricingNote: "Точная стоимость подтверждается индивидуально после знакомства с вашим запросом.",
+    pricingCta: "Узнать стоимость",
     contactKicker: "Прямая связь",
     contactTitle: "Начните с консультации или создания Личного кабинета",
     contactLead: "Свяжитесь по почте или телефону — общение доступно на любом из 7 языков.",
@@ -521,11 +743,38 @@ const TRANSLATIONS = {
     footerTagline: "Легкость. Точность. Личная навигация.",
     modalIncludesTitle: "Что входит",
     modalIdealLabel: "Кому подходит:",
-    modalBookEmail: "Заказать по Email",
-    modalCallLink: "Телефоны для связи",
+    modalCallLink: "Контакты",
+    orderKicker: "Оформление заявки",
+    orderTitle: "Заказать астрологическую услугу",
+    orderSubtitle: "Оставьте ваши данные и удобный способ обратной связи. Я свяжусь с вами лично, чтобы уточнить детали, сроки и индивидуальную стоимость (услуги от 20 €).",
+    fieldService: "Выбранная услуга",
+    fieldName: "Ваше имя",
+    fieldNamePh: "Например, Анна",
+    fieldMethod: "Способ обратной связи",
+    fieldContact: "Ваш контакт для связи",
+    fieldBirth: "Дата, время и город рождения (необязательно)",
+    fieldBirthPh: "Например: 14.11.1990, 08:30, Киев",
+    fieldMessage: "Ваш запрос или комментарий (необязательно)",
+    fieldMessagePh: "Кратко опишите, что бы вы хотели разобрать...",
+    orderSubmit: "Отправить заявку",
+    orderSending: "Отправка...",
+    orderSuccessTitle: "Заявка отправлена",
+    orderSuccessText: "Спасибо! Ваша заявка отправлена в Astro Yurga. Я свяжусь с вами в ближайшее время выбранным способом, чтобы обсудить детали и стоимость.",
+    orderClose: "Закрыть",
+    orderValidationError: "Пожалуйста, укажите ваше имя, выберите способ обратной связи и заполните контакт.",
+    orderNetworkError: "Прямая отправка сейчас не сработала. Вы можете отправить заполненную заявку в один клик через почтовое приложение ниже.",
+    orderFallbackMail: "Отправить через почтовое приложение",
+    serviceGeneral: "Индивидуальная консультация / Расчет стоимости",
+    methods: [
+      { id: "Email", label: "✉ Email", placeholder: "name@example.com" },
+      { id: "Telegram", label: "✈ Telegram", placeholder: "@username или +380..." },
+      { id: "WhatsApp", label: "💬 WhatsApp", placeholder: "+380 / +353..." },
+      { id: "Phone / Viber", label: "☏ Телефон / Viber", placeholder: "+380 / +353..." }
+    ],
     cabinetModal: {
+      id: "cabinet",
       kicker: "Главная услуга",
-      title: "Создание Личного астрологического кабинета",
+      title: "Личный астрологический кабинет",
       desc: "Ваше собственное структурированное цифровое пространство на основе точной натальной карты. Вместо разрозненных файлов все собрано в одном легком кабинете, который можно постоянно наполнять новыми инструментами под ваши цели.",
       includes: [
         "Личный профиль с ректифицированной картой, ключевыми талантами и архивом консультаций",
@@ -562,8 +811,10 @@ const TRANSLATIONS = {
 let currentLang = localStorage.getItem("astro_yurga_lang") || "en";
 if (!TRANSLATIONS[currentLang]) currentLang = "en";
 let activeSphereId = "business";
+let activeDetailServiceId = "cabinet";
+let selectedMethodId = "Email";
 
-// Elements
+// DOM Elements
 const langToggle = document.getElementById("langToggle");
 const langMenu = document.getElementById("langMenu");
 const currentLangCode = document.getElementById("currentLangCode");
@@ -572,11 +823,29 @@ const mobileNav = document.getElementById("mobileNav");
 const sphereTabsEl = document.getElementById("sphereTabs");
 const spherePanelEl = document.getElementById("spherePanel");
 const servicesGridEl = document.getElementById("servicesGrid");
+const pricingFactorsEl = document.getElementById("pricingFactors");
 const detailModal = document.getElementById("detailModal");
 const modalClose = document.getElementById("modalClose");
+const modalOrderBtn = document.getElementById("modalOrderBtn");
+const orderModal = document.getElementById("orderModal");
+const orderClose = document.getElementById("orderClose");
+const orderForm = document.getElementById("orderForm");
+const orderServiceSelect = document.getElementById("orderService");
+const orderNameInput = document.getElementById("orderName");
+const methodGridEl = document.getElementById("methodGrid");
+const orderContactInput = document.getElementById("orderContact");
+const orderBirthInput = document.getElementById("orderBirth");
+const orderMessageInput = document.getElementById("orderMessage");
+const orderSubmitBtn = document.getElementById("orderSubmitBtn");
+const formErrorEl = document.getElementById("formError");
+const fallbackBoxEl = document.getElementById("fallbackBox");
+const fallbackMailLink = document.getElementById("fallbackMailLink");
+const orderFormContainer = document.getElementById("orderFormContainer");
+const orderSuccessContainer = document.getElementById("orderSuccessContainer");
+const orderSuccessClose = document.getElementById("orderSuccessClose");
 const yearEl = document.getElementById("year");
 
-// Render Language & UI
+// Apply Language
 function applyLanguage(lang) {
   currentLang = TRANSLATIONS[lang] ? lang : "en";
   localStorage.setItem("astro_yurga_lang", currentLang);
@@ -585,22 +854,27 @@ function applyLanguage(lang) {
   document.documentElement.lang = currentLang;
   currentLangCode.textContent = t.code;
 
-  // Update active lang button
   langMenu.querySelectorAll("button").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.lang === currentLang);
   });
 
-  // Update static data-i18n nodes
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
     if (t[key]) el.textContent = t[key];
   });
 
+  orderNameInput.placeholder = t.fieldNamePh;
+  orderBirthInput.placeholder = t.fieldBirthPh;
+  orderMessageInput.placeholder = t.fieldMessagePh;
+
   renderSpheres();
   renderServices();
+  renderPricingFactors();
+  populateOrderServiceOptions(orderServiceSelect.value || "cabinet");
+  renderContactMethods();
 }
 
-// Render Everyday Spheres
+// Render Spheres
 function renderSpheres() {
   const t = TRANSLATIONS[currentLang];
   sphereTabsEl.innerHTML = "";
@@ -629,7 +903,7 @@ function renderSpheres() {
   `;
 }
 
-// Render Services Grid
+// Render Services Grid with Order + Details buttons
 function renderServices() {
   const t = TRANSLATIONS[currentLang];
   servicesGridEl.innerHTML = "";
@@ -637,17 +911,20 @@ function renderServices() {
   t.services.forEach((service) => {
     const card = document.createElement("article");
     card.className = "service-card";
-    card.tabIndex = 0;
     card.innerHTML = `
       <div>
         <div class="service-icon" aria-hidden="true">${service.icon}</div>
         <h3>${service.title}</h3>
         <p class="service-teaser">${service.teaser}</p>
       </div>
-      <button type="button" class="service-btn">${t.cardMore}</button>
+      <div class="service-card-actions">
+        <button type="button" class="service-btn service-btn-order">${t.btnOrder}</button>
+        <button type="button" class="service-btn service-btn-details">${t.btnDetails}</button>
+      </div>
     `;
 
-    const openHandler = () => openModal({
+    const openDetails = () => openDetailModal({
+      id: service.id,
       kicker: t.servicesKicker,
       title: service.title,
       desc: service.desc,
@@ -655,73 +932,249 @@ function renderServices() {
       ideal: service.ideal
     });
 
-    card.addEventListener("click", openHandler);
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openHandler();
-      }
+    card.addEventListener("click", openDetails);
+
+    card.querySelector(".service-btn-details").addEventListener("click", (e) => {
+      e.stopPropagation();
+      openDetails();
+    });
+
+    card.querySelector(".service-btn-order").addEventListener("click", (e) => {
+      e.stopPropagation();
+      openOrderModal(service.id);
     });
 
     servicesGridEl.appendChild(card);
   });
 }
 
-// Modal Logic
-function openModal(data) {
+// Render Pricing Factors
+function renderPricingFactors() {
   const t = TRANSLATIONS[currentLang];
+  pricingFactorsEl.innerHTML = t.pricingFactors
+    .map((factor) => `<span class="pricing-factor-chip"><span>✦</span>${factor}</span>`)
+    .join("");
+}
+
+// Populate Order Form Service Dropdown
+function populateOrderServiceOptions(selectedId) {
+  const t = TRANSLATIONS[currentLang];
+  const options = [
+    { id: "cabinet", label: t.cabinetModal.title },
+    ...t.services.map((s) => ({ id: s.id, label: s.title })),
+    { id: "general", label: t.serviceGeneral }
+  ];
+
+  orderServiceSelect.innerHTML = options
+    .map((opt) => `<option value="${opt.id}">${opt.label}</option>`)
+    .join("");
+
+  if (options.some((o) => o.id === selectedId)) {
+    orderServiceSelect.value = selectedId;
+  }
+}
+
+// Render Contact Method Pills
+function renderContactMethods() {
+  const t = TRANSLATIONS[currentLang];
+  methodGridEl.innerHTML = "";
+
+  t.methods.forEach((method) => {
+    const label = document.createElement("label");
+    label.className = "method-option";
+    const checked = method.id === selectedMethodId ? "checked" : "";
+    label.innerHTML = `
+      <input type="radio" name="contactMethod" value="${method.id}" ${checked} required />
+      <span>${method.label}</span>
+    `;
+    const radio = label.querySelector("input");
+    radio.addEventListener("change", () => {
+      selectedMethodId = method.id;
+      orderContactInput.placeholder = method.placeholder;
+      orderContactInput.type = method.id === "Email" ? "email" : "text";
+    });
+    methodGridEl.appendChild(label);
+  });
+
+  const activeMethod = t.methods.find((m) => m.id === selectedMethodId) || t.methods[0];
+  orderContactInput.placeholder = activeMethod.placeholder;
+  orderContactInput.type = activeMethod.id === "Email" ? "email" : "text";
+}
+
+// Detail Modal Logic
+function openDetailModal(data) {
+  const t = TRANSLATIONS[currentLang];
+  activeDetailServiceId = data.id || "cabinet";
+
   document.getElementById("modalKicker").textContent = data.kicker;
   document.getElementById("modalTitle").textContent = data.title;
   document.getElementById("modalDesc").textContent = data.desc;
   document.getElementById("modalIncludesTitle").textContent = t.modalIncludesTitle;
-
-  const list = document.getElementById("modalList");
-  list.innerHTML = data.includes.map((item) => `<li>${item}</li>`).join("");
-
+  document.getElementById("modalList").innerHTML = data.includes.map((item) => `<li>${item}</li>`).join("");
   document.getElementById("modalIdealLabel").textContent = t.modalIdealLabel;
   document.getElementById("modalIdealText").textContent = data.ideal;
 
-  const emailLink = document.getElementById("modalBookEmail");
-  emailLink.textContent = t.modalBookEmail;
-  emailLink.href = `mailto:astro_yurga@gmail.com?subject=${encodeURIComponent(data.title)}`;
-
-  const callLink = document.getElementById("modalCallLink");
-  callLink.textContent = t.modalCallLink;
+  modalOrderBtn.textContent = t.btnOrder;
+  document.getElementById("modalCallLink").textContent = t.modalCallLink;
 
   detailModal.hidden = false;
   document.body.style.overflow = "hidden";
   modalClose.focus();
 }
 
-function closeModal() {
+function closeDetailModal() {
   detailModal.hidden = true;
-  document.body.style.overflow = "";
+  if (orderModal.hidden) document.body.style.overflow = "";
 }
+
+// Order Modal Logic
+function openOrderModal(serviceId = "cabinet") {
+  closeDetailModal();
+  populateOrderServiceOptions(serviceId);
+  renderContactMethods();
+
+  formErrorEl.hidden = true;
+  fallbackBoxEl.hidden = true;
+  orderFormContainer.hidden = false;
+  orderSuccessContainer.hidden = true;
+  orderSubmitBtn.disabled = false;
+  orderSubmitBtn.textContent = TRANSLATIONS[currentLang].orderSubmit;
+
+  orderModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  orderNameInput.focus();
+}
+
+function closeOrderModal() {
+  orderModal.hidden = true;
+  if (detailModal.hidden) document.body.style.overflow = "";
+}
+
+// Build Fallback mailto Link
+function buildFallbackMailto(serviceLabel, name, method, contact, birth, message) {
+  const subject = `Astro Yurga Order: ${serviceLabel}`;
+  const bodyLines = [
+    `Service: ${serviceLabel}`,
+    `Name: ${name}`,
+    `Preferred contact method: ${method}`,
+    `Contact details: ${contact}`,
+    birth ? `Birth info: ${birth}` : null,
+    message ? `Message: ${message}` : null,
+    `Site language: ${currentLang.toUpperCase()}`
+  ].filter(Boolean);
+
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+}
+
+// Handle Order Form Submit
+orderForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const t = TRANSLATIONS[currentLang];
+
+  // Honeypot check
+  if (orderForm.elements["_honey"].value.trim() !== "") return;
+
+  const serviceLabel = orderServiceSelect.options[orderServiceSelect.selectedIndex]?.text || "Consultation";
+  const name = orderNameInput.value.trim();
+  const methodInput = orderForm.querySelector('input[name="contactMethod"]:checked');
+  const method = methodInput ? methodInput.value : "";
+  const contact = orderContactInput.value.trim();
+  const birth = orderBirthInput.value.trim();
+  const message = orderMessageInput.value.trim();
+
+  if (!name || !method || !contact) {
+    formErrorEl.textContent = t.orderValidationError;
+    formErrorEl.hidden = false;
+    return;
+  }
+
+  formErrorEl.hidden = true;
+  fallbackBoxEl.hidden = true;
+  orderSubmitBtn.disabled = true;
+  orderSubmitBtn.textContent = t.orderSending;
+
+  const payload = {
+    _subject: `New Order — ${serviceLabel} (${name})`,
+    _template: "table",
+    _captcha: "false",
+    Service: serviceLabel,
+    Name: name,
+    "Preferred Contact Method": method,
+    "Contact Details": contact,
+    "Birth Data": birth || "Not specified",
+    Message: message || "Not specified",
+    "Site Language": currentLang.toUpperCase()
+  };
+
+  try {
+    const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) throw new Error("Submit failed");
+
+    orderForm.reset();
+    orderFormContainer.hidden = true;
+    orderSuccessContainer.hidden = false;
+  } catch (err) {
+    formErrorEl.textContent = t.orderNetworkError;
+    formErrorEl.hidden = false;
+    fallbackMailLink.href = buildFallbackMailto(serviceLabel, name, method, contact, birth, message);
+    fallbackBoxEl.hidden = false;
+  } finally {
+    orderSubmitBtn.disabled = false;
+    orderSubmitBtn.textContent = t.orderSubmit;
+  }
+});
 
 // Event Listeners
 document.getElementById("openCabinetModalHero").addEventListener("click", () => {
-  openModal(TRANSLATIONS[currentLang].cabinetModal);
+  openDetailModal(TRANSLATIONS[currentLang].cabinetModal);
 });
 
 document.getElementById("openCabinetModalBtn").addEventListener("click", () => {
-  openModal(TRANSLATIONS[currentLang].cabinetModal);
+  openDetailModal(TRANSLATIONS[currentLang].cabinetModal);
 });
 
-modalClose.addEventListener("click", closeModal);
-
-document.getElementById("modalCallLink").addEventListener("click", () => {
-  closeModal();
+document.getElementById("orderCabinetBtn").addEventListener("click", () => {
+  openOrderModal("cabinet");
 });
+
+document.getElementById("pricingOrderBtn").addEventListener("click", () => {
+  openOrderModal("general");
+});
+
+modalOrderBtn.addEventListener("click", () => {
+  openOrderModal(activeDetailServiceId);
+});
+
+modalClose.addEventListener("click", closeDetailModal);
+orderClose.addEventListener("click", closeOrderModal);
+orderSuccessClose.addEventListener("click", closeOrderModal);
+
+document.getElementById("modalCallLink").addEventListener("click", closeDetailModal);
 
 detailModal.addEventListener("click", (e) => {
-  if (e.target === detailModal) closeModal();
+  if (e.target === detailModal) closeDetailModal();
+});
+
+orderModal.addEventListener("click", (e) => {
+  if (e.target === orderModal) closeOrderModal();
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !detailModal.hidden) closeModal();
+  if (e.key === "Escape") {
+    if (!orderModal.hidden) closeOrderModal();
+    else if (!detailModal.hidden) closeDetailModal();
+  }
 });
 
-// Language Dropdown Toggle
+// Language Dropdown
 langToggle.addEventListener("click", (e) => {
   e.stopPropagation();
   const isOpen = langMenu.classList.toggle("open");
@@ -741,7 +1194,7 @@ document.addEventListener("click", () => {
   langToggle.setAttribute("aria-expanded", "false");
 });
 
-// Mobile Nav Toggle
+// Mobile Nav
 mobileMenuBtn.addEventListener("click", () => {
   const isOpen = mobileNav.classList.toggle("open");
   mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
